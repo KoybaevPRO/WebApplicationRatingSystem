@@ -1,0 +1,44 @@
+﻿@model List<WebApplicationRatingSystem.Models.Student>
+
+<h2>Список студентов</h2>
+
+<p>
+    <a href="/Rating/Edit">+ Добавить студента</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p style="color:red;">Нет студентов. Добавьте первого!</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ФИО</th>
+            <th>Предмет</th>
+            <th>Текущие баллы</th>
+            <th>Баллы за рейтинг</th>
+            <th>Статус</th>
+            <th>Действия</th>
+        </tr>
+
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.FullName</td>
+                <td>@s.Subject</td>
+                <td>@s.CurrentScore</td>
+                <td>@s.RatingScore</td>
+                <td>
+                    <form method="post" action="/Rating/ToggleStatus">
+                        <input type="hidden" name="id" value="@s.Id" />
+                        <button type="submit">@(s.IsPassed ? "Сдал" : "Отчислен")</button>
+                    </form>
+                </td>
+                <td>
+                    <a href="/Rating/Edit?id=@s.Id">Редактировать</a>
+                </td>
+            </tr>
+        }
+    </table>
+}

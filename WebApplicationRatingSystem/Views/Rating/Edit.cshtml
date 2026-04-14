@@ -1,0 +1,36 @@
+﻿@model WebApplicationRatingSystem.Models.Student
+
+<h2>@(Model.Id == 0 ? "Добавление студента" : "Редактирование студента")</h2>
+
+<form method="post" action="/Rating/Save">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <p>
+        <label>ФИО (до 25 символов):</label><br />
+        <input type="text" name="FullName" value="@Model.FullName" />
+        <span style="color:red">@Html.ValidationMessage("FullName")</span>
+    </p>
+
+    <p>
+        <label>Предмет (до 20 символов):</label><br />
+        <input type="text" name="Subject" value="@Model.Subject" />
+        <span style="color:red">@Html.ValidationMessage("Subject")</span>
+    </p>
+
+    <p>
+        <label>Текущие баллы (0-20):</label><br />
+        <input type="number" name="CurrentScore" value="@Model.CurrentScore" />
+        <span style="color:red">@Html.ValidationMessage("CurrentScore")</span>
+    </p>
+
+    <p>
+        <label>Баллы за рейтинг (0-15):</label><br />
+        <input type="number" name="RatingScore" value="@Model.RatingScore" />
+        <span style="color:red">@Html.ValidationMessage("RatingScore")</span>
+    </p>
+
+    <p>
+        <button type="submit">Сохранить</button>
+        <a href="/Rating">Отмена</a>
+    </p>
+</form>
